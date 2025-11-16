@@ -11,7 +11,6 @@ DATE_FORMAT =  '%Y-%m-%d %H:%M:%S'
 
 def get_logger(module_name):
 
-
     return logger
 
 
