@@ -1,6 +1,6 @@
 import logging
 
-logger = logging.getLogger('masks')
+logger = logging.getLogger("masks")
 
 
 def another_function(success=True):

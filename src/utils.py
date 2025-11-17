@@ -1,6 +1,6 @@
 import logging
 
-logger = logging.getLogger('utils')
+logger = logging.getLogger("utils")
 
 
 def some_function(success=True):
