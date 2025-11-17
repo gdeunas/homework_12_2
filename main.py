@@ -1,22 +1,30 @@
-import os
 import logging
+import os
+
+if not os.path.exists("logs"):
+    os.makedirs("logs")
 
 
-if not os.path.exists('logs'):
-    os.makedirs('logs')
+def create_logger(module_name):
+    '''Function logger'''
+    logger = logging.getLogger(module_name)
+    logger.setLevel(logging.DEBUG)
 
-LOG_FORMAT = '%(asctime)s - %(name)s %(levelname)s - %(message)s'
-DATE_FORMAT =  '%Y-%m-%d %H:%M:%S'
+    log_file = f"logs/{module_name}.log"
+    file_handler = logging.FileHandler(log_file, mode="w", encoding="utf-8")
+    file_handler.setLevel(logging.DEBUG)
 
+    file_formatter = logging.Formatter("%(asctime)s %(name)s %(levelname)s %(message)s")
+    file_handler.setFormatter(file_formatter)
 
-def get_logger(module_name):
+    if logger.hasHandlers():
+        logger.handlers.clear()
 
+    logger.addHandler(file_handler)
+    logger.propagate = False
 
     return logger
 
 
-masks_logger = get_logger('masks')
-utils_logger = get_logger('utils')
-
-masks_logger.info('Start module masks')
-utils_logger.error('Error in module utils')
+utils_logger = create_logger("utils")
+masks_logger = create_logger("masks")
