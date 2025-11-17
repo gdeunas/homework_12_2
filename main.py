@@ -6,6 +6,7 @@ if not os.path.exists("logs"):
 
 
 def create_logger(module_name):
+    '''Function logger'''
     logger = logging.getLogger(module_name)
     logger.setLevel(logging.DEBUG)
 
